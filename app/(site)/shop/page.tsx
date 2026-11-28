@@ -14,11 +14,13 @@ import {
   products,
   type Product,
 } from "@/lib/shop/products";
+import { ebook } from "@/lib/shop/ebook";
+import { EbookCover } from "./youbased/EbookCover";
 
 export const metadata: Metadata = {
   title: "Shop",
   description:
-    "ISHKA: rituals from the water. Wild Irish Sea Moss from County Clare and Blue Lotus tincture, traceably sourced and shipped across Europe.",
+    "ISHKA: rituals from the water. Wild Irish Sea Moss from County Clare and Blue Lotus tincture, traceably sourced and shipped across Europe. Plus YOUbased, Niamh's vegetarian recipe ebook.",
 };
 
 function ProductStory({
@@ -121,6 +123,9 @@ export default function ShopPage() {
                   {p.name}
                 </Button>
               ))}
+              <Button href={`/shop/${ebook.slug}`} variant="outline" size="lg">
+                {ebook.name} ebook
+              </Button>
             </div>
           </div>
         </Container>
@@ -168,6 +173,27 @@ export default function ShopPage() {
               {BRAND_EMAIL}
             </a>
           </p>
+        </Container>
+      </Section>
+
+      {/* Ebook */}
+      <Section background="white" id={ebook.slug}>
+        <Container>
+          <div className="grid md:grid-cols-2 gap-12 md:gap-16 items-center max-w-5xl mx-auto">
+            <EbookCover className="max-w-sm mx-auto w-full" />
+            <div className="flex flex-col gap-5 text-center md:text-left items-center md:items-start">
+              <p className="font-sans text-sm uppercase tracking-widest text-sage">Ebook</p>
+              <h2 className="font-serif text-4xl md:text-5xl leading-tight">{ebook.name}</h2>
+              <p className="font-serif italic text-xl md:text-2xl text-espresso/60">{ebook.tagline}</p>
+              <p className="font-sans text-xs uppercase tracking-widest text-sage">
+                {formatEur(ebook.priceEur)} · {ebook.format}
+              </p>
+              <p className="font-sans text-base leading-[1.85] text-espresso/75">{ebook.intro}</p>
+              <Button href={`/shop/${ebook.slug}`} variant="primary" size="lg">
+                Discover the ebook →
+              </Button>
+            </div>
+          </div>
         </Container>
       </Section>
     </>
