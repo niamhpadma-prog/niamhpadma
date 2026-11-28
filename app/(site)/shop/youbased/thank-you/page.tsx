@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
-import { stripe } from "@/lib/stripe";
+import Stripe from "stripe";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { ebook } from "@/lib/shop/ebook";
 
@@ -17,17 +17,21 @@ type OrderCheck = "paid" | "not-paid" | "no-order";
 
 // Stripe sends buyers here with ?session_id=cs_... (set in the Payment Link's
 // "After payment" redirect). The download is shown only for a paid order.
+//
+// The shop has its own live key, STRIPE_SHOP_SECRET_KEY, so the rest of the
+// site (courses, STILroom) keeps its own Stripe key untouched. A restricted
+// key with read access to Checkout Sessions (rk_live_...) is enough.
 async function checkOrder(sessionId: string | undefined): Promise<OrderCheck> {
-  const key = process.env.STRIPE_SECRET_KEY ?? "";
-  // A test-mode (or missing) key can't look up live orders. Rather than lock
+  const key = process.env.STRIPE_SHOP_SECRET_KEY ?? "";
+  // Without a live shop key, live orders can't be looked up. Rather than lock
   // real buyers out, show the download and leave a note in the Vercel logs.
-  if (!key.startsWith("sk_live_")) {
-    console.error("[youbased] STRIPE_SECRET_KEY is not a live key, so orders are not being checked.");
+  if (!/^(sk|rk)_live_/.test(key)) {
+    console.error("[youbased] STRIPE_SHOP_SECRET_KEY is missing or not a live key, so orders are not being checked.");
     return "paid";
   }
   if (!sessionId || !sessionId.startsWith("cs_")) return "no-order";
   try {
-    const session = await stripe().checkout.sessions.retrieve(sessionId);
+    const session = await new Stripe(key).checkout.sessions.retrieve(sessionId);
     return session.payment_status === "paid" || session.payment_status === "no_payment_required"
       ? "paid"
       : "not-paid";
