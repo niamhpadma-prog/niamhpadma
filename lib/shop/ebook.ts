@@ -10,11 +10,17 @@ export const ebook = {
   priceEur: 9.99,
   format: "PDF, 75 pages",
   // Live Stripe Payment Link. In Stripe, its "After payment" setting should
-  // redirect to https://www.niamhpadma.com/shop/youbased/thank-you
+  // redirect to
+  // https://www.niamhpadma.com/shop/youbased/thank-you?session_id={CHECKOUT_SESSION_ID}
   stripePaymentLink: "https://buy.stripe.com/9B6aEY1oOb954F70gy00002",
-  // Where buyers download the PDF from (shared as "Anyone with the link").
-  pdfDownloadLink:
-    "https://drive.google.com/drive/folders/1-5G6OM_uCZP1sFb6Ej5xreY4Ro288naM",
+  // The PDF lives in a private Supabase Storage bucket (never in this public
+  // repo). The thank-you page signs a one-hour download link for it, only
+  // once Stripe confirms the order is paid.
+  pdf: {
+    bucket: "shop-downloads",
+    path: "YOUbased.pdf",
+    downloadName: "YOUbased.pdf",
+  },
   intro:
     "61 home-cooked recipes for busy days and slow ones, from a 30-minute lunch to a dinner that surprises your guests. Every dish is vegetarian, and many are fully vegan.",
   welcome: [
