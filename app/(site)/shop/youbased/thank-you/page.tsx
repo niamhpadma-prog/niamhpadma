@@ -42,6 +42,18 @@ async function checkOrder(sessionId: string | undefined): Promise<OrderCheck> {
   }
 }
 
+// TEMPORARY diagnostic: which kind of shop key the server sees. Shows only
+// the key's type (e.g. "rk_test", "missing"), never the key. Remove once the
+// key is confirmed working.
+function shopKeyStatus(): string {
+  const raw = process.env.STRIPE_SHOP_SECRET_KEY;
+  if (raw === undefined) return "missing";
+  const key = raw.trim().replace(/^["']+|["']+$/g, "");
+  if (!key) return "empty";
+  const m = key.match(/^([a-z]+_(?:[a-z]+_)?(?:live|test))_/);
+  return `${m ? m[1] : "unrecognised"}${raw !== key ? "+trimmed" : ""}`;
+}
+
 // A one-hour download link to the PDF in private storage. Null if the file
 // or the Supabase keys are missing, so the page can say so instead of
 // showing a broken button.
@@ -71,7 +83,7 @@ export default async function YoubasedThankYouPage({
   const pdfUrl = order === "paid" ? await signedPdfUrl() : null;
 
   return (
-    <section className="bg-cream-dark py-24 md:py-32">
+    <section className="bg-cream-dark py-24 md:py-32" data-shop-key={shopKeyStatus()} data-build={(process.env.VERCEL_GIT_COMMIT_SHA ?? "local").slice(0, 7)}>
       <Container>
         <div className="max-w-xl mx-auto text-center flex flex-col items-center gap-6">
           {order === "paid" ? (
