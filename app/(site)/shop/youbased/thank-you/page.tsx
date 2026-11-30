@@ -22,10 +22,11 @@ type OrderCheck = "paid" | "not-paid" | "no-order";
 // site (courses, STILroom) keeps its own Stripe key untouched. A restricted
 // key with read access to Checkout Sessions (rk_live_...) is enough.
 async function checkOrder(sessionId: string | undefined): Promise<OrderCheck> {
-  const key = process.env.STRIPE_SHOP_SECRET_KEY ?? "";
+  // Forgive stray spaces or quote marks pasted in with the key.
+  const key = (process.env.STRIPE_SHOP_SECRET_KEY ?? "").trim().replace(/^["']+|["']+$/g, "");
   // Without a live shop key, live orders can't be looked up. Rather than lock
   // real buyers out, show the download and leave a note in the Vercel logs.
-  if (!/^(sk|rk)_live_/.test(key)) {
+  if (!/^(sk|rk)_[a-z_]*live_/.test(key)) {
     console.error("[youbased] STRIPE_SHOP_SECRET_KEY is missing or not a live key, so orders are not being checked.");
     return "paid";
   }
