@@ -2,10 +2,18 @@
 
 import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
+import Link from "next/link";
 import { useRef } from "react";
 import { Button } from "@/components/ui/Button";
 
-export function HomeHero() {
+export interface HeroAnnouncement {
+  label: string;
+  text: string;
+  cta: string;
+  href: string;
+}
+
+export function HomeHero({ announcement }: { announcement?: HeroAnnouncement } = {}) {
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -72,7 +80,31 @@ export function HomeHero() {
         </motion.div>
       </motion.div>
 
+      {/* Announcement banner (e.g. a new retreat). Replaces the scroll indicator. */}
+      {announcement && (
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, delay: 0.8, ease: [0.25, 0.1, 0.25, 1] }}
+          className="absolute bottom-5 md:bottom-28 inset-x-4 z-10 flex justify-center"
+        >
+          <Link
+            href={announcement.href}
+            className="group flex flex-col sm:flex-row items-center gap-2 sm:gap-4 max-w-4xl rounded-3xl sm:rounded-full bg-cream/95 backdrop-blur px-5 py-3 sm:pl-3 sm:pr-6 sm:py-3 text-espresso shadow-lg hover:bg-cream transition-colors text-center sm:text-left"
+          >
+            <span className="font-sans text-[11px] uppercase tracking-widest bg-sage text-cream rounded-full px-3 py-1 flex-none">
+              {announcement.label}
+            </span>
+            <span className="font-sans text-sm md:text-base lg:whitespace-nowrap">{announcement.text}</span>
+            <span className="font-sans text-sm md:text-base font-medium underline underline-offset-4 group-hover:text-terracotta flex-none">
+              {announcement.cta} &rarr;
+            </span>
+          </Link>
+        </motion.div>
+      )}
+
       {/* Scroll indicator */}
+      {!announcement && (
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
@@ -87,6 +119,7 @@ export function HomeHero() {
           <div className="w-1 h-1.5 rounded-full bg-cream/60" />
         </motion.div>
       </motion.div>
+      )}
     </section>
   );
 }

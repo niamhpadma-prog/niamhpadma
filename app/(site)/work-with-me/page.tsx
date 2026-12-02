@@ -155,6 +155,22 @@ function coachingServices(config: WaysToWorkConfig | null): BentoService[] {
 // Replace these image paths in /public/images/services/ to update the bento imagery.
 const services: BentoService[] = [
   {
+    id: "group-steady",
+    category: "Group Classes",
+    title: "Steady: January Reset",
+    image: { src: "/images/shoot-2026/niamh-desk-thinking.jpg", alt: "Niamh at her desk, deep in thought", position: "object-center" },
+    body: (
+      <p>
+        A 6-week live group programme from Thursday 14 January to Thursday 18 February 2027, meeting live every
+        Thursday evening, with every session recorded. It gives busy professionals and creatives one calm place each
+        week to get clear on their goals, practise together and build habits that last, at the pace of the season
+        rather than against it.
+      </p>
+    ),
+    pricing: "From €167",
+    ctas: [{ label: "More information", href: "/work-with-me/steady", variant: "primary" }],
+  },
+  {
     id: "group-weekly",
     category: "Group Classes",
     title: "Weekly Group Classes",

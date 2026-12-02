@@ -9,6 +9,10 @@ interface EventEnquiryFormProps {
   recipientEmail?: string;
   bookCallUrl?: string;
   primaryLabel?: string;
+  /** Hint text inside the message box. */
+  messagePlaceholder?: string;
+  /** Short line under "Book a free discovery call". */
+  callBlurb?: string;
 }
 
 const FALLBACK_BOOK_CALL_URL =
@@ -20,6 +24,8 @@ export function EventEnquiryForm({
   recipientEmail,
   bookCallUrl = FALLBACK_BOOK_CALL_URL,
   primaryLabel = "Reserve Your Spot",
+  messagePlaceholder = "Questions, dietary needs, room preferences...",
+  callBlurb = "A relaxed 30-minute conversation about the retreat, your goals, and whether the rhythm suits you.",
 }: EventEnquiryFormProps) {
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [formData, setFormData] = useState({
@@ -119,7 +125,7 @@ export function EventEnquiryForm({
           <textarea
             value={formData.message}
             onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-            placeholder="Questions, dietary needs, room preferences..."
+            placeholder={messagePlaceholder}
             rows={4}
             className={`${inputClasses} resize-none`}
           />
@@ -153,8 +159,7 @@ export function EventEnquiryForm({
           Book a free discovery call
         </h3>
         <p className="font-sans text-sm text-espresso/60 leading-relaxed mb-6">
-          A relaxed 30-minute conversation about the retreat, your goals, and
-          whether the rhythm suits you.
+          {callBlurb}
         </p>
         <Button href={bookCallUrl} variant="outline" size="md">
           Book a Call

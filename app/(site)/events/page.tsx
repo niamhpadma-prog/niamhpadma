@@ -12,6 +12,7 @@ import { retreatsQuery, eventsQuery } from "@/lib/sanity/queries";
 import { hasFinished, FINISHED_RETREAT_MESSAGE } from "@/lib/booking";
 import { urlFor } from "@/lib/sanity/image";
 import { EventsListing } from "./EventsListing";
+import { aguaCard } from "@/lib/retreats/agua";
 
 const CALENDLY_URL = "https://calendly.com/hello-somatictherapyinlisbon/30min";
 
@@ -35,6 +36,8 @@ interface RetreatCard {
   dateEnd?: string;
   status?: "upcoming" | "sold-out" | "cancelled";
   heroImage?: { asset?: { url?: string }; alt?: string };
+  /** A photo from the site's own images folder, for retreats built in code. */
+  localImage?: string;
 }
 
 interface EventListItem {
@@ -75,10 +78,15 @@ function formatDateRange(start?: string, end?: string) {
 }
 
 export default async function EventsPage() {
-  const [retreats, events] = await Promise.all([
+  const [sanityRetreats, events] = await Promise.all([
     client.fetch<RetreatCard[]>(retreatsQuery).catch(() => [] as RetreatCard[]),
     client.fetch<EventListItem[]>(eventsQuery).catch(() => [] as EventListItem[]),
   ]);
+  // Restore is built in code, not in the Studio, so its card is added here.
+  const retreats: RetreatCard[] = [
+    ...sanityRetreats,
+    { ...aguaCard, heroImage: { alt: aguaCard.image.alt }, localImage: aguaCard.image.src },
+  ];
 
   return (
     <>
@@ -112,7 +120,9 @@ export default async function EventsPage() {
           {retreats.length > 0 ? (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
               {retreats.map((r) => {
-                const img = r.heroImage?.asset
+                const img = r.localImage
+                  ? r.localImage
+                  : r.heroImage?.asset
                   ? urlFor(r.heroImage).width(1200).height(800).fit("crop").url()
                   : "/images/retreats-hero.jpg";
                 const dateStr = formatDateRange(r.dateStart, r.dateEnd);

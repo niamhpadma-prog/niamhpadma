@@ -14,6 +14,7 @@ import { UpcomingRetreats } from "@/components/sections/UpcomingRetreats";
 import { UpcomingEvents } from "@/components/sections/UpcomingEvents";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { client } from "@/lib/sanity/client";
+import { aguaCard, AGUA_HREF } from "@/lib/retreats/agua";
 import { testimonialsQuery, upcomingRetreatsQuery, upcomingEventsQuery, leadMagnetQuery } from "@/lib/sanity/queries";
 
 interface HomeTestimonial {
@@ -57,7 +58,7 @@ interface UpcomingEvent {
 export const revalidate = 86400;
 
 export default async function HomePage() {
-  const [testimonials, upcomingRetreats, upcomingEvents, leadMagnet] = await Promise.all([
+  const [testimonials, sanityRetreats, upcomingEvents, leadMagnet] = await Promise.all([
     client.fetch<HomeTestimonial[]>(testimonialsQuery),
     client.fetch<UpcomingRetreat[]>(upcomingRetreatsQuery),
     client.fetch<UpcomingEvent[]>(upcomingEventsQuery).catch(() => [] as UpcomingEvent[]),
@@ -77,6 +78,11 @@ export default async function HomePage() {
       coverAlt: leadMagnet.image?.alt,
     });
   }
+  // Restore is built in code, not in the Studio, so its card is added here.
+  const upcomingRetreats: UpcomingRetreat[] = [
+    ...sanityRetreats,
+    { ...aguaCard, cardImage: { asset: { url: aguaCard.image.src }, alt: aguaCard.image.alt } },
+  ].slice(0, 3);
   return (
     <>
       <JsonLd
@@ -106,7 +112,14 @@ export default async function HomePage() {
         }}
       />
 
-      <HomeHero />
+      <HomeHero
+        announcement={{
+          label: "New retreat",
+          text: "Restore: September Reset · Água · 17–21 September 2027 · The wild north of Portugal",
+          cta: "Discover the retreat",
+          href: AGUA_HREF,
+        }}
+      />
 
       <StatsStrip
         items={[
