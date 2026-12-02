@@ -277,6 +277,29 @@ export default async function EventsPage() {
         <Container>
           <div className="max-w-2xl mx-auto">
             <h2 className="font-serif text-4xl md:text-5xl font-semibold text-center mb-10">Online</h2>
+            <article className="bg-cream rounded-3xl overflow-hidden mb-6 sm:grid sm:grid-cols-5">
+              <div className="relative aspect-[4/3] sm:aspect-auto sm:col-span-2 bg-sand/30">
+                <Image
+                  src="/images/shoot-2026/niamh-desk-thinking.jpg"
+                  alt="Niamh at her desk, deep in thought"
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 640px) 100vw, 260px"
+                />
+              </div>
+              <div className="p-7 md:p-9 sm:col-span-3">
+                <p className="font-sans text-xs uppercase tracking-widest text-sage-dark mb-2">
+                  6-week online programme · From 14 January 2027
+                </p>
+                <h3 className="font-serif text-2xl md:text-3xl mb-3">Steady: January Reset</h3>
+                <p className="font-sans text-base text-espresso/70 leading-relaxed mb-6">
+                  Six weeks online to build energy and focus that lasts past February.
+                </p>
+                <Button href="/work-with-me/steady" variant="primary" size="md">
+                  More information
+                </Button>
+              </div>
+            </article>
             <div className="bg-cream rounded-3xl p-8 md:p-12 text-center">
               <p className="font-sans text-base text-espresso/70 leading-relaxed mb-6">
                 Leave your details for information on upcoming online group programmes.

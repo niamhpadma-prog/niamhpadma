@@ -45,7 +45,6 @@ function BulletList({ items }: { items: string[] }) {
   );
 }
 
-const CALENDLY_URL = "https://calendly.com/hello-somatictherapyinlisbon/30min";
 const KYND_SPACE_SCHEDULE = "https://www.thekyndspace.com/class-schedule";
 const WHEELHOUSE_BOOKING = "https://luma.com/user/usr-N8eo8k1Vi6YPrHt";
 
@@ -109,7 +108,7 @@ function ClassList({
 // The 1-1 coaching cards come from Studio → Ways to Work, so Niamh can rename
 // them and change prices there. Images are matched by position.
 const coachingImages = [
-  { src: "/images/shoot-2026/niamh-desk-thinking.jpg", alt: "Niamh at her desk with a notebook and laptop", position: "object-top" },
+  { src: "/images/shoot-2026/niamh-laughing-pen.jpg", alt: "Niamh laughing, pen in hand", position: "object-[center_40%]" },
   { src: "/images/shoot-2026/niamh-hands-on-heart.jpg", alt: "Niamh with her hands on her heart, eyes closed", position: "object-top" },
   { src: "/images/shoot-2026/niamh-walking-sleeves.jpg", alt: "Niamh moving with arms swept back", position: "object-top" },
 ];
@@ -188,20 +187,6 @@ const services: BentoService[] = [
       </>
     ),
     pricing: "€15–€25/class",
-  },
-  {
-    id: "group-monthly",
-    category: "Group Classes",
-    title: "Monthly Group Practices",
-    image: { src: "/images/services/group-monthly.jpg", alt: "Monthly somatic practice gathering" },
-    body: (
-      <div className="space-y-3">
-        <p>Leave your details for information on upcoming online group programmes.</p>
-        <Button href={CALENDLY_URL} variant="outline" size="sm">
-          Leave your details
-        </Button>
-      </div>
-    ),
   },
   {
     id: "corporate-managing-stress",
