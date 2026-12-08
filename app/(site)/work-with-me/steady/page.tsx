@@ -19,6 +19,7 @@ export const metadata: Metadata = {
 };
 
 const JOIN = "#join";
+const BOOK_CALL = "https://calendly.com/hello-somatictherapyinlisbon/30min";
 
 const numbers: { lead: string; text: string }[] = [
   {
@@ -177,7 +178,7 @@ export default function SteadyPage() {
                 </p>
               </div>
               <Button href={JOIN} variant="secondary" size="lg">
-                Join the waitlist
+                Register my interest
               </Button>
             </div>
             <div className="relative aspect-square overflow-hidden rounded-3xl">
@@ -189,6 +190,26 @@ export default function SteadyPage() {
                 sizes="(max-width: 768px) 100vw, 600px"
                 className="object-cover"
               />
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      {/* Book a call, early on the page so people know they can talk first. */}
+      <section className="bg-cream pt-12 md:pt-16">
+        <Container>
+          <div className="max-w-4xl mx-auto rounded-3xl bg-white border border-sand/30 p-8 md:p-10 flex flex-col md:flex-row md:items-center gap-6 md:gap-10">
+            <div className="flex-1">
+              <p className="font-sans text-xs uppercase tracking-widest text-sage mb-3">Prefer to talk first?</p>
+              <h2 className="font-serif text-2xl md:text-3xl leading-tight mb-3">Book a free discovery call</h2>
+              <p className="font-sans text-sm md:text-base text-espresso/60 leading-relaxed">
+                A relaxed 20-minute conversation about Steady, your goals, and whether it&rsquo;s right for you.
+              </p>
+            </div>
+            <div className="flex-none">
+              <Button href={BOOK_CALL} variant="outline" size="md">
+                Book a Call
+              </Button>
             </div>
           </div>
         </Container>
@@ -387,7 +408,7 @@ export default function SteadyPage() {
             </p>
             <div className="mt-8 text-center">
               <Button href={JOIN} variant="primary" size="lg">
-                Join the waitlist
+                Register my interest
               </Button>
             </div>
           </div>
@@ -409,7 +430,7 @@ export default function SteadyPage() {
             <EventEnquiryForm
               retreatTitle="Steady: January Reset"
               retreatSlug="steady"
-              primaryLabel="Join the waitlist"
+              primaryLabel="Register my interest"
               messagePlaceholder="Anything you'd like me to know..."
               callBlurb="A relaxed 20-minute conversation about Steady, your goals, and whether it's right for you."
             />

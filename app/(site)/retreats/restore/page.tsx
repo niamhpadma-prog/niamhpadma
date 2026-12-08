@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
+import { Button } from "@/components/ui/Button";
 import { FAQSection } from "@/components/sections/FAQSection";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { EventEnquiryForm } from "@/components/forms/EventEnquiryForm";
@@ -315,6 +316,26 @@ export default function RestorePage() {
             <a href="#enquiry" className={`${enquiryButton} bg-cream text-espresso hover:bg-white`}>
               Request details
             </a>
+          </div>
+        </Container>
+      </section>
+
+      {/* Book a call, early on the page so people know they can talk first. */}
+      <section className="bg-white pt-12 md:pt-16">
+        <Container>
+          <div className="max-w-4xl mx-auto rounded-3xl bg-cream border border-sand/30 p-8 md:p-10 flex flex-col md:flex-row md:items-center gap-6 md:gap-10">
+            <div className="flex-1">
+              <p className="font-sans text-xs uppercase tracking-widest text-sage mb-3">Prefer to talk first?</p>
+              <h2 className="font-serif text-2xl md:text-3xl leading-tight mb-3">Book a free discovery call</h2>
+              <p className="font-sans text-sm md:text-base text-espresso/60 leading-relaxed">
+                A relaxed 30-minute conversation about the retreat, your goals, and whether the rhythm suits you.
+              </p>
+            </div>
+            <div className="flex-none">
+              <Button href="https://calendly.com/hello-somatictherapyinlisbon/30min" variant="outline" size="md">
+                Book a Call
+              </Button>
+            </div>
           </div>
         </Container>
       </section>
