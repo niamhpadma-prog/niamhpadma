@@ -19,6 +19,8 @@ import { PhotoCarousel, type CarouselPhoto } from "@/components/retreats/PhotoCa
 // the full price by itself on the 21st — no edit needed.
 const EARLY_BIRD_PRICE = "€1,250";
 const FULL_PRICE = "€1,350";
+const DEPOSIT = "€250";
+const DEPOSIT_LINK = "https://buy.stripe.com/4gMbJ25F4a51fjL2oG00001";
 const EARLY_BIRD_ENDS = Date.parse("2026-12-21T00:00:00Z");
 export const revalidate = 3600;
 // Re-checked at least hourly (revalidate above), so the price flips on its own.
@@ -328,7 +330,7 @@ export default function RestorePage() {
               <p className="font-sans text-xs uppercase tracking-widest text-sage mb-3">Prefer to talk first?</p>
               <h2 className="font-serif text-2xl md:text-3xl leading-tight mb-3">Book a free discovery call</h2>
               <p className="font-sans text-sm md:text-base text-espresso/60 leading-relaxed">
-                A relaxed 30-minute conversation about the retreat, your goals, and whether the rhythm suits you.
+                A relaxed 20-minute conversation about the retreat, your goals, and whether the rhythm suits you.
               </p>
             </div>
             <div className="flex-none">
@@ -657,12 +659,29 @@ export default function RestorePage() {
                 : `${FULL_PRICE} per person, in a shared room in a wooden cabin.`}{" "}
               There are 12 places in total.
             </p>
+            {earlyBird && (
+              <div className="mt-8 rounded-3xl bg-cream border border-sand/30 p-8 text-center">
+                <p className="font-sans text-xs uppercase tracking-widest text-sage mb-3">Secure the early bird rate</p>
+                <p className="font-sans text-base md:text-lg text-espresso/70 leading-relaxed mb-6">
+                  A deposit of {DEPOSIT} secures your place at the early bird rate of {EARLY_BIRD_PRICE}. You can pay
+                  your deposit securely online here.
+                </p>
+                <Button href={DEPOSIT_LINK} variant="primary" size="lg">
+                  Pay my {DEPOSIT} deposit
+                </Button>
+              </div>
+            )}
+            <p className="font-sans text-base md:text-lg text-espresso/70 leading-relaxed mt-8">
+              If you&rsquo;d prefer to ask a question first, go ahead and fire away here:
+            </p>
           </div>
           <div className="max-w-5xl mx-auto">
             <EventEnquiryForm
               retreatTitle="Restore: September Reset (Água)"
               retreatSlug={AGUA_SLUG}
               primaryLabel="Request details"
+              callBlurb="A relaxed 20-minute conversation about the retreat, your goals, and whether the rhythm suits you."
+              replyNote="We will get back to you within 48h."
             />
           </div>
         </Container>

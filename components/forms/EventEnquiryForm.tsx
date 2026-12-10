@@ -13,6 +13,8 @@ interface EventEnquiryFormProps {
   messagePlaceholder?: string;
   /** Short line under "Book a free discovery call". */
   callBlurb?: string;
+  /** Small line under the send button. Defaults to the standard reply note. */
+  replyNote?: string;
 }
 
 const FALLBACK_BOOK_CALL_URL =
@@ -26,6 +28,7 @@ export function EventEnquiryForm({
   primaryLabel = "Reserve Your Spot",
   messagePlaceholder = "Questions, dietary needs, room preferences...",
   callBlurb = "A relaxed 30-minute conversation about the retreat, your goals, and whether the rhythm suits you.",
+  replyNote,
 }: EventEnquiryFormProps) {
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [formData, setFormData] = useState({
@@ -146,8 +149,12 @@ export function EventEnquiryForm({
           </Button>
         </div>
         <p className="font-sans text-xs text-espresso/40 pt-1">
-          You’re enquiring about <span className="text-espresso/70">{retreatTitle}</span>.
-          Niamh personally reviews each enquiry and replies within 48h.
+          {replyNote ?? (
+            <>
+              You’re enquiring about <span className="text-espresso/70">{retreatTitle}</span>.
+              Niamh personally reviews each enquiry and replies within 48h.
+            </>
+          )}
         </p>
       </form>
 
