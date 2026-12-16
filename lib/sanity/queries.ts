@@ -253,7 +253,9 @@ export const postQuery = groq`
 // Testimonials
 export const testimonialsQuery = groq`
   *[_type == "testimonial" && isFeatured == true] | order(_createdAt desc) {
-    _id, name, location, quote, service, rating
+    _id, name, location, quote, service, rating,
+    video { asset->{ url, mimeType }, alt },
+    videoPoster { asset->{ url }, alt }
   }
 `;
 
