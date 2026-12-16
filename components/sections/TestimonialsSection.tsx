@@ -12,6 +12,8 @@ interface Testimonial {
   quote: string;
   service?: string;
   rating?: number;
+  video?: { asset?: { url?: string; mimeType?: string }; alt?: string };
+  videoPoster?: { asset?: { url?: string }; alt?: string };
 }
 
 interface TestimonialsSectionProps {
@@ -152,6 +154,29 @@ export function TestimonialsSection({
                 className="flex-shrink-0 w-[85vw] md:w-[400px] snap-center"
               >
                 <div className="bg-white rounded-3xl p-7 md:p-10">
+                  {item.video?.asset?.url && (
+                    // `controls` with no autoplay: the visitor sees a still and
+                    // presses play, so sound is never sprung on them, and the
+                    // native controls stay keyboard-accessible. `preload
+                    // metadata` fetches only enough to show the first frame,
+                    // keeping video off the bandwidth bill until it is wanted.
+                    <video
+                      className="w-full rounded-2xl mb-5 bg-espresso/5 aspect-video object-cover"
+                      controls
+                      playsInline
+                      preload="metadata"
+                      poster={item.videoPoster?.asset?.url}
+                      aria-label={
+                        item.video.alt || `Video testimonial from ${item.name}`
+                      }
+                    >
+                      <source
+                        src={item.video.asset.url}
+                        type={item.video.asset.mimeType || "video/mp4"}
+                      />
+                      Your browser can&rsquo;t play this video.
+                    </video>
+                  )}
                   {item.rating && (
                     <div className="flex gap-1 mb-3">
                       {Array.from({ length: item.rating }).map((_, j) => (
@@ -159,9 +184,13 @@ export function TestimonialsSection({
                       ))}
                     </div>
                   )}
-                  <blockquote className="font-serif text-lg md:text-xl leading-relaxed text-espresso/80 mb-4">
-                    &ldquo;{item.quote}&rdquo;
-                  </blockquote>
+                  {/* A video testimonial may carry no written quote, and bare
+                      quote marks around nothing look like a bug. */}
+                  {item.quote && (
+                    <blockquote className="font-serif text-lg md:text-xl leading-relaxed text-espresso/80 mb-4">
+                      &ldquo;{item.quote}&rdquo;
+                    </blockquote>
+                  )}
                   <div className="pt-3 border-t border-espresso/10">
                     <p className="font-sans text-sm font-semibold text-espresso">
                       {item.name}
